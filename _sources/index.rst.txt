@@ -1,0 +1,31 @@
+.. CAD_doc documentation master file, created by
+   sphinx-quickstart on Sat Jan 31 05:55:39 2026.
+   You can adapt this file completely to your liking, but it should at least
+   contain the root `toctree` directive.
+
+CAD 服务器使用指南
+=====================
+
+这个文档是CAD组服务器的使用说明，帮助同学们更好地使用CAD组的服务器资源。
+目前组内服务器的配置为：
+
+-  CPU: AMD EPYC 9684X (96核/192线程) x 2
+
+-  MEM: 1T
+
+-  Storage: 1.7T SSD + 32.7T HDD + 91T HDD
+
+-  GPU: NVIDIA RTX 5880 Ada 48G x 3
+
+- 操作系统: Ubuntu 22.04 LTS
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Contents:
+
+   快速入门 <getting_start>
+   用户手册 <user>
+   内部资源 <shared_tools>
+   常见问题 <faq>
+   服务器实时运行状态 <device_status>
+   更新日志 <news>

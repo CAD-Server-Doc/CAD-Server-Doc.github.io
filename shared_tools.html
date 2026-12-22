@@ -1,0 +1,357 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>现有资源 &mdash; CAD 服务器使用指南 1.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/logo.png"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f115507d"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="常见问题" href="faq.html" />
+    <link rel="prev" title="用户手册" href="user.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            CAD 服务器使用指南
+              <img src="_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting_start.html">快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user.html">用户手册</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">内部资源</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#eda">EDA 工具</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id2">使用方法</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#bash">方法 1：如果您想自己编辑 <code class="docutils literal notranslate"><span class="pre">bash</span></code> 文件</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">方法 2 (推荐)：快速使用</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">已测试的工具</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">提示</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">问题</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#pdk">PDK</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id7">PDK 安装</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#vpn">VPN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">共享工具</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#alltop">1. alltop小工具</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#api">2. api监控插件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vscode">3. vscode文件拖动插件</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">常见问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_status.html">服务器实时运行状态</a></li>
+<li class="toctree-l1"><a class="reference internal" href="news.html">更新日志</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">CAD 服务器使用指南</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">现有资源</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/shared_tools.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>现有资源<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>目前我们将共享工具放在了服务器的 <strong>/home/cad-shared/cad-tools/</strong> 目录下。
+目前我们提供了一些基础的EDA工具、服务器内部的VPN。</p>
+<p>如果需要其他的工具，请联系管理员。</p>
+<section id="eda">
+<h2>EDA 工具<a class="headerlink" href="#eda" title="Link to this heading"></a></h2>
+<p>如果您想使用这些工具，您应该将 <strong>/home/cad-shared/cad-tools/.bashrc_cad (.bashrc_cad_oracle)</strong> 添加到您的工作区配置中。</p>
+<p><span style="color:red">如果创建的是Oracle容器，建议使用<code class="docutils literal notranslate"><span class="pre">.bashrc_cad_oracle</span></code></span></p>
+<p>如何创建Oracle容器具体请参考：<a class="reference internal" href="user.html"><span class="std std-doc">命令：举个栗子</span></a></p>
+<section id="id2">
+<h3>使用方法<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<section id="bash">
+<h4>方法 1：如果您想自己编辑 <code class="docutils literal notranslate"><span class="pre">bash</span></code> 文件<a class="headerlink" href="#bash" title="Link to this heading"></a></h4>
+<p>您可以执行：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">cad</span><span class="o">-</span><span class="n">shared</span><span class="o">/</span><span class="n">cad</span><span class="o">-</span><span class="n">tools</span><span class="o">/.</span><span class="n">bashrc_cad</span> <span class="o">~/.</span><span class="n">bashrc_cad</span>
+</pre></div>
+</div>
+<p>然后：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">source</span> <span class="o">~/.</span><span class="n">bashrc_cad</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h4>方法 2 (推荐)：快速使用<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<p>您可以直接在 <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> 中添加以下行：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">source</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">cad</span><span class="o">-</span><span class="n">shared</span><span class="o">/</span><span class="n">cad</span><span class="o">-</span><span class="n">tools</span><span class="o">/.</span><span class="n">bashrc_cad</span>
+</pre></div>
+</div>
+<p>然后：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">source</span> <span class="o">~/.</span><span class="n">bashrc</span>
+</pre></div>
+</div>
+<p><span style="color:red"><strong>请勿在共享空间中修改 <code class="docutils literal notranslate"><span class="pre">.bashrc_cad</span></code>！！！</strong></span></p>
+</section>
+</section>
+<section id="id4">
+<h3>已测试的工具<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>virtuoso</p></li>
+<li><p>spectre</p></li>
+<li><p>hspice</p></li>
+<li><p>waveview</p></li>
+<li><p>calibre</p></li>
+</ul>
+<p>在Oracle系统中额外可使用：</p>
+<ul class="simple">
+<li><p>primetime</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>提示<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p><span style="color:red">需要先安装 <strong>ksh</strong> 和 <strong>csh</strong>！</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># ubuntu</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ksh<span class="w"> </span>csh
+
+<span class="c1"># Oracle</span>
+sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>ksh<span class="w"> </span>csh
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>问题<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>常见问题请参考 <a class="reference internal" href="faq.html"><span class="std std-doc">FAQ</span></a>。</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="pdk">
+<h2>PDK<a class="headerlink" href="#pdk" title="Link to this heading"></a></h2>
+<p>目前，我们在 <code class="docutils literal notranslate"><span class="pre">/home/cad-shared/pdk</span></code> 中安装了以下 PDK：</p>
+<ul class="simple">
+<li><p>TSMC 65nm:</p>
+<ul>
+<li><p>选择工艺 : RF</p></li>
+<li><p>选择电压 : 1.2V / 2.5V / 2.5V under-drive 1.8V / 2.5V over-drive 3.3V</p></li>
+<li><p>选择 MiM 电容  :  MIM_1.0fF</p></li>
+<li><p>选择金属选项 : 1p9m_6X1Z1U_ALRDL *ind_1z1u  *Star_RC  *Cal_RC  *QRC</p></li>
+</ul>
+</li>
+</ul>
+<p>TSMC 65nm 的 cdslib 位于 <code class="docutils literal notranslate"><span class="pre">/home/cad-shared/pdk/tsmc65/cds.lib</span></code></p>
+<section id="id7">
+<h3>PDK 安装<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>PDK 支持不同的电压和金属层。如果您需要自定义 PDK，您可以使用 PDK 安装压缩包将其安装在您自己的工作区中。</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="vpn">
+<h2>VPN<a class="headerlink" href="#vpn" title="Link to this heading"></a></h2>
+<p>我们为大家提供了可在服务器内使用的VPN，
+进入到如下路径：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">cad</span><span class="o">-</span><span class="n">shared</span><span class="o">/</span><span class="n">Proxy</span>
+</pre></div>
+</div>
+<p>执行如下命令，其中<code class="docutils literal notranslate"><span class="pre">&lt;clash_url&gt;</span></code>是你个人订阅的VPN的clash订阅链接：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="n">install_proxy</span><span class="o">.</span><span class="n">sh</span>
+<span class="n">update_proxy_subscription</span> <span class="o">&lt;</span><span class="n">clash_url</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p><span style="color:red">重启terminal</span>，再执行下述命令，打开tui界面：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mihomo</span><span class="o">-</span><span class="n">tui</span>
+</pre></div>
+</div>
+<p>打开tui后，按“3”进入如下界面：
+<img src="_static/vpn.png" alt="vpn链接示意图" style="display:block;margin:8px auto;max-width:80%" /></p>
+<p>通过上下左右和回车来选择节点，可以按“t”进行测速。</p>
+<p>按q退出tui界面，使用下述命令来启用/关闭VPN</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">set_proxy</span> <span class="c1"># 开启</span>
+<span class="n">unset_proxy</span> <span class="c1"># 关闭</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="id8">
+<h2>共享工具<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>欢迎大家开发一些实用小工具，分享到共享空间<code class="docutils literal notranslate"><span class="pre">/home/cad-shared/cad-tools</span></code>。</p>
+<section id="alltop">
+<h3>1. alltop小工具<a class="headerlink" href="#alltop" title="Link to this heading"></a></h3>
+<p>我们在服务器中提供了一个监控小工具，把 <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">PATH=&quot;/home/cad-shared/cad-tools:$PATH&quot;</span></code> 写入 <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code>中，可以用<code class="docutils literal notranslate"><span class="pre">alltop</span></code>显示目前服务器中所有用户的CPU使用状况。</p>
+</section>
+<section id="api">
+<h3>2. api监控插件<a class="headerlink" href="#api" title="Link to this heading"></a></h3>
+<p>为了更方便的监控订阅的api用量，<code class="docutils literal notranslate"><span class="pre">/home/cad-shared/cad-tools/vscode-api-usage-monitor</span></code>中提供了一个vscode小插件，可以阅读<code class="docutils literal notranslate"><span class="pre">READEME</span></code>自行安装。请自行更换订阅地址，默认地址为老地址。</p>
+</section>
+<section id="vscode">
+<h3>3. vscode文件拖动插件<a class="headerlink" href="#vscode" title="Link to this heading"></a></h3>
+<p>vscode文件复制/拖动小插件，具体阅读<code class="docutils literal notranslate"><span class="pre">/home/cad-shared/cad-tools/vscode-shared-folder-gui/README</span></code>安装。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="user.html" class="btn btn-neutral float-left" title="用户手册" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="faq.html" class="btn btn-neutral float-right" title="常见问题" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, CAD Team.</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>  
+
+<style>
+/* Sidebar header (and topbar for mobile) */
+.wy-side-nav-search, .wy-nav-top {
+     background: rgb(128, 33, 7);
+}
+.wy-side-nav-search a.icon-home::before {
+    content: none;
+}
+.wy-side-nav-search .logo {
+    width: 96px;
+    max-width: 96px;
+    height: auto;
+    max-height: 96px;
+    margin: 0 auto;
+}
+/* Replace the breadcrumb home glyph with the site logo. */
+.wy-breadcrumbs a.icon-home::before {
+    content: "";
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    background: url("_static/logo.png") center / contain no-repeat;
+    vertical-align: middle;
+}
+/* Sidebar */
+/*.wy-nav-side {
+     background: darkorange;
+}
+
+/* Caption text: default for content */
+/* .caption-text {
+    color: #302f2f;
+} */
+
+/* Sidebar caption override: keep sidebar/header captions white */
+.wy-side-nav .caption-text,
+.wy-nav-side .caption-text,
+.wy-side-nav-search .caption-text,
+.wy-nav-top .caption-text {
+    color: white !important;
+}
+
+/* Watermark background (semi-transparent image) */
+html, body {
+    height: 100%;
+    min-height: 100vh;
+}
+
+/* Use html::before instead of body::before for better layering */
+html::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("_static/nashida.jpg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Ensure all major containers are transparent at all viewport sizes */
+body,
+.wy-grid-for-nav,
+.wy-nav-content-wrap,
+.wy-nav-content,
+.document,
+.body,
+.rst-content,
+section {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Content caption should be dark for readability */
+.rst-content .caption-text,
+.document .caption-text,
+.wy-nav-content .caption-text {
+    color: #333 !important;
+}
+
+</style>
+
+
+
+</body>
+</html>

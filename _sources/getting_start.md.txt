@@ -1,0 +1,306 @@
+# 快速入门
+
+## 1 服务器环境介绍
+
+- 硬件配置：
+	-  CPU: AMD EPYC 9684X (96核/192线程) x 2
+
+	-  MEM: 1T
+
+	-  Storage: 1.7T SSD + 32.7T HDD + 91T HDD
+
+	-  GPU: NVIDIA RTX 5880 Ada 48G x 3
+
+- 软件与虚拟化：
+	- 操作系统：Ubuntu 22.04（容器内运行）
+	- 采用轻量级容器技术，用户在各自容器内运行自己的任务，互不干扰。
+	- 每个用户目录下的 `~/sdc_data` 为新加的硬盘空间，为大家设置了容器内共享，即每个用户的所有容器可以共享这一个空间。
+
+- 共享空间：
+	- **/home/cad-shared/cad-tools/** 目录为大家的共享空间，可以用来分享数据和资源。
+
+使用说明：
+- 本平台不需要集中式的脚本提交/调度工具，用户可以在自己的容器中直接运行命令与任务，使用体验类似于个人电脑，降低了使用门槛；
+- 请妥善管理容器内的数据，若因误操作导致容器损坏且无法恢复，唯一的处理方式是<span style="color:red">销毁并重建容器</span>。
+
+---
+
+## 2 如何创建账户
+首先你需要向管理员申请账号，你会得到：
+- username
+- ip: 10.15.89.240
+- port: <span style="color:red">每个人不同，请务必保管好！</span>
+- password
+
+---
+
+## 3 如何登陆服务器
+
+具体操作请参考：[用户手册](user.md)
+
+### 3.1 客户端推荐
+#### Windows:
+Windows 推荐使用 MobaXterm 免费客户端，下载安装后即可使用。MobaXterm 对个人免费且功能强大。
+
+
+#### Linux/Unix/Mac:
+Linux/Unix/Mac 系统自带 SSH 客户端。
+
+#### 其它:
+其它可用工具包括 Termius、PuTTY、Xshell 以及 VSCode（使用 Remote - SSH 插件）。
+
+### 3.2 MobaXterm 使用说明:
+- 点击 Session -> SSH，填写远程主机信息：
+	- Remote host：10.15.89.240
+    - Username：`<username>` (<font color=red>新脚本创建的用户`<username> = root`！</font>)
+    - Port：`<port>`
+
+提示：如需在本地打开远程图形界面，勾选 X11 forwarding（Enable X11 forwarding）。
+
+示例图片（MobaXterm 连接设置）：
+<img src="_static/mobaxterm.png" alt="MobaXterm 连接示例" style="display:block;margin:8px auto;max-width:80%" />
+
+### 3.3 VSCode（Remote - SSH）:
+- 安装 `Remote - SSH` 插件
+- 配置 SSH 主机：点击 “Open a Remote Window” -> Connect to Hosts -> Configure SSH Hosts，编辑 `~/.ssh/config` 并添加：
+```
+Host CAD-Server
+		HostName 10.15.89.240
+		User <username>
+		Port <port>
+```
+- 配置完成后：点击 “Open a Remote Window” -> Connect to Hosts -> 选择 `CAD-Server` 进行连接。
+
+示例图片（vscode 连接设置）：
+<img src="_static/vscode.png" alt="vscode 连接示例" style="display:block;margin:8px auto;max-width:95%" />
+
+<font color=red>注：请不要把Host设置成HostName的ip地址！</font>
+
+<font color=red>注：新脚本创建的用户`<username> = root`！</font>
+
+### 3.4 校外登陆
+通过上海科技大学VPN接入校园网，具体教程请参考：[上海科技大学 VPN 教程](https://it.shanghaitech.edu.cn/2021/0424/c8423a63191/page.htm)。
+
+---
+
+## 4 Linux基础操作
+
+### 4.1 ssh 免密登陆
+通过配置 SSH 公钥认证，可以避免每次登录时重复输入密码，使用起来更加方便。
+
+1. 在本地生成 SSH 密钥对：
+```
+ssh-keygen
+```
+默认回车即可，若希望更安全，也可以设置一个密码短语。
+
+2. 将公钥复制到服务器：
+```
+ssh-copy-id -i ~/.ssh/id_xxx.pub <username>@10.15.89.240 -p <port>
+```
+如果 `ssh-copy-id` 不可用，可以手动复制。服务器端若还没有 `.ssh` 目录或 `authorized_keys` 文件，需先创建：
+```
+ssh -p <port> <username>@10.15.89.240 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && touch ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+```
+然后把本地公钥追加进去：
+```
+cat ~/.ssh/id_ed25519.pub | ssh -p <port> <username>@10.15.89.240 "cat >> ~/.ssh/authorized_keys"
+```
+
+3. 测试免密登录：
+```
+ssh -p <port> <username>@10.15.89.240
+```
+
+4. 如需保证权限正确，建议执行：
+```
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+```
+
+
+### 4.2 基础命令
+以下是日常使用中最常见的 Linux 基础命令：
+
+- 查看当前目录：
+```
+pwd
+```
+`pwd` 会显示当前所在的绝对路径。
+
+- 查看文件和目录：
+```
+ls
+ls -a
+ll
+```
+`ls` 用于查看当前目录内容；`ls -a` 会显示隐藏文件；`ll` 常被用作 `ls -al` 的简写，能看到更完整的文件信息。
+
+- 进入/切换目录：
+```
+cd /path/to/dir
+cd ..
+cd ~
+```
+`cd ..` 返回上一级目录，`cd ~` 进入当前用户的home目录。
+
+- 创建目录和文件：
+```
+mkdir -p mydir
+touch file.txt
+```
+`mkdir -p` 会自动创建不存在的父目录；`touch` 可以创建一个空文件，如果文件已存在，则会更新它的修改时间。
+
+- 复制、移动和删除文件：
+```
+cp source.txt target.txt
+cp -r dir1 dir2
+mv oldname newname
+rm file.txt
+rm -r dir
+```
+`cp` 用于复制文件，`cp -r` 用于复制目录；`mv` 可以重命名文件或移动文件；`rm` 用于删除文件，`rm -r` 用于删除目录及其内容，使用时要格外谨慎。
+
+- 查看文件内容：
+```
+cat file.txt
+less file.txt
+head -n 20 file.txt
+tail -n 20 file.txt
+```
+`cat` 适合查看较短内容；`less` 适合分页查看较长文件；`head` 和 `tail` 分别查看文件开头和结尾的内容。
+
+- 查找文件或内容：
+```
+find . -name "*.log"
+grep -R "keyword" .
+```
+`find` 用于查找文件，`grep` 用于在文件内容中搜索关键词。
+
+- 查看磁盘空间：
+```
+du -sh <path>
+df -h
+```
+`du -sh` 可以查看指定目录占用的磁盘空间；`df -h` 可以查看磁盘整体使用情况。
+
+- 常用终端快捷键：
+- `Tab`：自动补全命令或路径
+- `Ctrl + C`：停止当前正在运行的程序
+- `Ctrl + L`：清屏
+- `history`：查看历史命令
+
+
+遇到不熟悉的命令时，建议优先使用第 6.1 章的 man 或第 6.2 章的 tldr 查看帮助说明。
+
+
+### 4.3 文件传输
+#### 使用命令行（`scp`）：
+```
+scp <from> <to> -P<port_num>
+```
+下载（从远程到本地）：
+```
+scp <username>@10.15.89.240:<remote_path> <local_path> -P<port_num>
+```
+上传（从本地到远程）：
+```
+scp <local_path> <username>@10.15.89.240:<remote_path> -P<port_num>
+```
+
+#### 使用 MobaXterm / VSCode：
+- 在 MobaXterm 或 VSCode 的远程文件视图中直接拖放文件即可完成上传/下载。
+
+### 4.4 文件权限设置
+共享目录：/home/cad-shared
+
+权限管理：
+```
+chmod [u|g|o|a][+|-][r|w|x] <path>
+```
+示例：
+```
+chmod o+w a.txt    # 允许其他用户修改文件
+chmod u+x run.sh   # 赋予自己执行脚本的权限
+```
+常见权限示例：
+- 目录：rwxrwxr-x
+- 文件：rw-rw-r-- 或 rw-rw-rw-
+- 可执行文件：rwxrwxr-x
+
+---
+
+## 5 如何使用GPU
+### 5.1 运行库安装
+安装 nvidia-utils：
+- 运行库位置：/home/cad-shared/GPU
+- 需要安装的版本：570.172.08
+
+安装命令：
+```
+sudo apt install /home/cad-shared/GPU/nvidia-utils-570-server_570.172.08-0ubuntu0.22.04.1_amd64.deb /home/cad-shared/GPU/libnvidia-compute-570-server_570.172.08-0ubuntu0.22.04.1_amd64.deb
+```
+
+<span style="color:red">推荐锁定 nvidia-utils 版本以防止意外更新：</span>
+```
+sudo apt-mark hold nvidia-utils-570-server
+```
+
+### 5.2 查看显卡信息
+使用 `nvidia-smi` 查看 GPU 状态：
+```
+nvidia-smi
+```
+
+使用 `nvitop` 查看 GPU 实时状态（推荐）：
+- 安装方法：
+```
+pip install nvitop
+```
+- 运行命令：
+```
+nvitop
+```
+
+### 5.3 查看 CPU 状态
+使用 `top` 查看 CPU 实时状态：
+```
+top
+```
+
+---
+
+## 6 一些推荐的工具
+### 6.1 命令手册（man）
+- 功能：查看命令的详细说明文档
+- 通常随软件包自动安装
+- 使用方法：
+```
+man <command>
+```
+
+### 6.2 简明手册（tldr）
+- 功能：提供比 `man` 更简洁友好的命令说明
+- 安装方法：
+```
+sudo apt install tldr
+```
+- 更新数据库：
+```
+tldr --update
+```
+- 使用方法：
+```
+tldr <command>
+```
+
+### 6.3 终端复用器（tmux）
+`tmux` 是常用的终端复用工具，推荐使用的原因：
+
+- 在一个 SSH 会话中可创建多个独立会话与窗格，便于同时运行和管理多个任务；
+
+- 支持 detach/attach，可在断开连接后恢复会话，适合运行长期任务；
+
+- 支持会话共享，方便团队协作与远程演示；
+
+具体教程请参考：[Tmux 使用教程](https://www.ruanyifeng.com/blog/2019/10/tmux.html)。

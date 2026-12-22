@@ -1,0 +1,51 @@
+# 常见问题
+
+
+<div class="faq-page">
+  <details class="faq-item">
+    <summary class="faq-question"><span>使用 EDA 工具时，需要安装哪些依赖库？</span></summary>
+    <div class="faq-answer">
+      <p>部分 EDA 工具需要额外的图形与字体依赖。可在 Ubuntu 中执行：</p>
+      <pre class="faq-code"><code>sudo apt install libxrender1 libx11-xcb1 libgl1 libfreetype6 libxi6 libxft2 libxss1</code></pre>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary class="faq-question"><span>如何配置 Calibre？</span></summary>
+    <div class="faq-answer">
+      <p>将共享目录中的 <code>/home/cad-shared/cad-tools/.cdsinit</code> 复制到您的工作文件夹，然后重新启动相关 EDA 工具。</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary class="faq-question"><span>配置 EDA 工具后，Python 3 无法正常使用怎么办？</span></summary>
+    <div class="faq-answer">
+      <p>EDA 环境可能修改了命令搜索路径。将以下内容追加到 <code>~/.bashrc</code>：</p>
+      <pre class="faq-code"><code>export PATH=/usr/bin:$PATH
+alias python3='/usr/bin/python3'</code></pre>
+      <p>保存后重新打开终端，或执行 <code>source ~/.bashrc</code> 使配置立即生效。</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary class="faq-question"><span>Windows 连接 SSH 时提示 “port xxx: Connection refused” 怎么办？</span></summary>
+    <div class="faq-answer">
+      <p>该提示通常表示目标地址可以访问，但指定端口没有接受 SSH 连接。请依次检查：</p>
+      <ol class="faq-steps">
+        <li>确认服务器地址与分配给您的 SSH 端口填写正确，端口不是默认值时需使用 <code>-p</code> 参数。</li>
+        <li>确认已连接到要求的校园网或 VPN。</li>
+        <li>检查 <code>.ssh/config</code> 中的Host是否写成了HostName的IP地址，这样会导致冲突，请给Host起一个另外的名字。</li>
+        <li>若信息均无误仍被拒绝，请联系管理员确认 SSH 服务及端口映射状态。</li>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary class="faq-question"><span>IP 地址消失后无法连接服务器怎么办？</span></summary>
+    <div class="faq-answer">
+      <p>如果遇到下图所示的 IP 地址消失问题，并因此无法连接服务器，请联系管理员清理 IP。</p>
+      <img class="faq-image" src="_static/faq_ip.png" alt="IP 地址消失问题示意图">
+    </div>
+  </details>
+
+  <div class="faq-note">没有找到答案，请联系管理员。</div>
+</div>

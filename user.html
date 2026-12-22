@@ -1,0 +1,388 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户手册 &mdash; CAD 服务器使用指南 1.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/logo.png"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f115507d"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="现有资源" href="shared_tools.html" />
+    <link rel="prev" title="快速入门" href="getting_start.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            CAD 服务器使用指南
+              <img src="_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting_start.html">快速入门</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">用户手册</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">登录脚本</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id3">登录脚本更新</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">命令</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">账户信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">容器管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">账户管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">端口管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">举个栗子：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="shared_tools.html">内部资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">常见问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_status.html">服务器实时运行状态</a></li>
+<li class="toctree-l1"><a class="reference internal" href="news.html">更新日志</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">CAD 服务器使用指南</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">用户手册</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/user.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>用户手册<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>这里列出的命令都运行于主机账户</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="o">&lt;</span><span class="n">username</span><span class="o">&gt;@</span><span class="mf">10.15.89.240</span> <span class="o">&lt;</span><span class="n">command</span><span class="o">&gt;</span> <span class="p">[</span><span class="n">params</span><span class="p">]</span>
+</pre></div>
+</div>
+<section id="id2">
+<h2>登录脚本<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>为了避免由于sudo权限滥用导致主机环境被破坏，本服务器采用的方案是使用一个受限的登录脚本来支持用户在主机端的操作，包括：</p>
+<ul class="simple">
+<li><p>启动/关闭容器</p></li>
+<li><p>创建/销毁容器（新）</p></li>
+<li><p>为容器分配端口映射（新）</p></li>
+<li><p>更改主机/容器密码</p></li>
+</ul>
+<section id="id3">
+<h3>登录脚本更新<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>登录脚本不定期更新，会添加一些<s>没用</s>额外的功能，为了不影响大家的正常使用，登录脚本采用自动更新的模式，触发更新需要满足如下条件：</p>
+<ol class="arabic simple">
+<li><p>账户上所有容器都已关闭</p></li>
+<li><p>不存在其余登录会话（一般都满足）</p></li>
+</ol>
+</section>
+</section>
+<section id="id4">
+<h2>命令<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>新的登录脚本添加了：</p>
+<ol class="arabic simple">
+<li><p>用户可以自由创建、销毁容器（每人上限8个）</p></li>
+<li><p>可申请临时端口映射（所有人共享，主机出口范围32000-32767），容器关闭后自动回收</p></li>
+</ol>
+<section id="id5">
+<h3>账户信息<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;username&gt;</span></code>: 主机用户名，创建账户时的用户名</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;container_name&gt;</span></code>: 容器名，主机下面自己创建的容器名。创建账户时会有一个以<code class="docutils literal notranslate"><span class="pre">&lt;username&gt;</span></code>命名的默认的ubuntu22系统容器。</p></li>
+<li><p><font color=red> <code class="docutils literal notranslate"><span class="pre">&lt;container_user&gt;</span></code>: root 或 <code class="docutils literal notranslate"><span class="pre">&lt;username&gt;</span></code></font></p></li>
+<li><p>主机密码：创建账户时的密码</p></li>
+<li><p>容器密码：默认123456，建议自行修改</p></li>
+</ul>
+</section>
+<section id="id6">
+<h3>容器管理<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>操作</p></th>
+<th class="head"><p>命令格式</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>创建容器</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">&lt;username&gt;&#64;10.15.89.240</span> <span class="pre">create</span> <span class="pre">&lt;container_name&gt;</span> <span class="pre">&lt;distro&gt;</span></code></p></td>
+<td><p>创建指定名称和发行版的新容器</p></td>
+</tr>
+<tr class="row-odd"><td><p>删除容器</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">&lt;username&gt;&#64;10.15.89.240</span> <span class="pre">delete</span> <span class="pre">&lt;container_name&gt;</span></code></p></td>
+<td><p>删除指定的容器</p></td>
+</tr>
+<tr class="row-even"><td><p>启动容器</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">&lt;username&gt;&#64;10.15.89.240</span> <span class="pre">start</span> <span class="pre">&lt;container_name&gt;</span></code></p></td>
+<td><p>启动已创建的容器</p></td>
+</tr>
+<tr class="row-odd"><td><p>停止容器</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">&lt;username&gt;&#64;10.15.89.240</span> <span class="pre">stop</span> <span class="pre">&lt;container_name&gt;</span></code></p></td>
+<td><p>停止运行中的容器</p></td>
+</tr>
+<tr class="row-even"><td><p>登录容器</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">-p&lt;container_port&gt;</span> <span class="pre">&lt;container_user&gt;&#64;10.15.89.240</span></code></p></td>
+<td><p>通过SSH登录到容器内部</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>支持的系统发行版：</strong> <code class="docutils literal notranslate"><span class="pre">ubuntu22</span></code>,<code class="docutils literal notranslate"><span class="pre">ubuntu20</span></code>,<code class="docutils literal notranslate"><span class="pre">alpine3-23</span></code>, <code class="docutils literal notranslate"><span class="pre">oracle8</span></code>（如有其他需要请联系管理员）</p>
+<p><font color=red>注：创建容器后默认密码123456，新脚本创建的用户 <code class="docutils literal notranslate"><span class="pre">&lt;container_user&gt;</span></code> 为<code class="docutils literal notranslate"><span class="pre">root</span></code>, 老脚本创建的用户<code class="docutils literal notranslate"><span class="pre">&lt;container_user&gt;</span> <span class="pre">=</span> <span class="pre">&lt;username&gt;</span></code></font></p>
+<p><font color=red>重要：如果确定容器在长时间内不会使用，请主动关闭以释放服务器资源</font></p>
+</section>
+<hr class="docutils" />
+<section id="id7">
+<h3>账户管理<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>操作</p></th>
+<th class="head"><p>命令格式</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>修改主机密码</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">-t</span> <span class="pre">&lt;username&gt;&#64;10.15.89.240</span> <span class="pre">passwd</span></code></p></td>
+<td><p>修改当前用户的主机登录密码</p></td>
+</tr>
+<tr class="row-odd"><td><p>修改容器密码</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">-t</span> <span class="pre">&lt;username&gt;&#64;10.15.89.240</span> <span class="pre">passwd</span> <span class="pre">&lt;container_name&gt;:&lt;container_user&gt;</span></code></p></td>
+<td><p>修改指定容器中特定用户的密码</p></td>
+</tr>
+</tbody>
+</table>
+<p>注：修改密码时确保使用 -t 参数</p>
+</section>
+<hr class="docutils" />
+<section id="id8">
+<h3>端口管理<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>操作</p></th>
+<th class="head"><p>命令格式</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>分配端口</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">&lt;username&gt;&#64;10.15.89.240</span> <span class="pre">alloc-port</span> <span class="pre">&lt;tcp|udp&gt;</span> <span class="pre">&lt;container_name&gt;</span> <span class="pre">&lt;port_num&gt;</span></code></p></td>
+<td><p>为容器分配指定协议和端口号</p></td>
+</tr>
+<tr class="row-odd"><td><p>释放端口</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">&lt;username&gt;&#64;10.15.89.240</span> <span class="pre">dealloc-port</span> <span class="pre">&lt;tcp|udp&gt;</span> <span class="pre">&lt;container_name&gt;</span> <span class="pre">&lt;port_num&gt;</span></code></p></td>
+<td><p>释放已分配的端口</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="id9">
+<h3>举个栗子：<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>接下来给出一个示例（假设发行版名为 <code class="docutils literal notranslate"><span class="pre">oracle8</span></code>），演示创建、启动并进入一个带有新系统的容器的常用流程：</p>
+<ol class="arabic simple">
+<li><p>创建容器（示例名称 <code class="docutils literal notranslate"><span class="pre">my-oracle</span></code>）：</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="o">&lt;</span><span class="n">username</span><span class="o">&gt;@</span><span class="mf">10.15.89.240</span> <span class="n">create</span> <span class="n">my</span><span class="o">-</span><span class="n">oracle</span> <span class="n">oracle8</span>
+</pre></div>
+</div>
+<p>创建完成后会输出初始密码。</p>
+<p><font color=red>请记住此时显示的端口号 (&lt;container_port_new&gt;)。</font></p>
+<ol class="arabic simple" start="2">
+<li><p>启动容器：</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="o">&lt;</span><span class="n">username</span><span class="o">&gt;@</span><span class="mf">10.15.89.240</span> <span class="n">start</span> <span class="n">my</span><span class="o">-</span><span class="n">oracle</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>第一次创建容器后建议立即修改密码：</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="o">-</span><span class="n">t</span> <span class="o">&lt;</span><span class="n">username</span><span class="o">&gt;@</span><span class="mf">10.15.89.240</span> <span class="n">passwd</span> <span class="n">my</span><span class="o">-</span><span class="n">oracle</span><span class="p">:</span><span class="n">root</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="4">
+<li><p>登陆新容器：</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="o">-</span><span class="n">p</span><span class="o">&lt;</span><span class="n">container_port_new</span><span class="o">&gt;</span> <span class="n">root</span><span class="o">@</span><span class="mf">10.15.89.240</span>
+</pre></div>
+</div>
+<p>注意：</p>
+<ul class="simple">
+<li><p>不要在已登陆的容器内登陆新的容器。</p></li>
+<li><p>如果你的环境中没有名为 <code class="docutils literal notranslate"><span class="pre">oracle8</span></code> 的发行版，请联系管理员确认可用的发行版名称。</p></li>
+<li><p>请勿在共享路径 <code class="docutils literal notranslate"><span class="pre">/home/cad-shared/cad-tools/.bashrc_cad_oracle</span></code> 中直接修改文件；如需自定义，请复制到你的 home 并在本地修改。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id10">
+<h3>注意事项<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>容器名称在同一用户下必须唯一</p></li>
+<li><p>端口分配后如果后续不再使用请及时释放，避免资源浪费</p></li>
+<li><p>登录容器前需要先启动该容器</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="getting_start.html" class="btn btn-neutral float-left" title="快速入门" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="shared_tools.html" class="btn btn-neutral float-right" title="现有资源" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, CAD Team.</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>  
+
+<style>
+/* Sidebar header (and topbar for mobile) */
+.wy-side-nav-search, .wy-nav-top {
+     background: rgb(128, 33, 7);
+}
+.wy-side-nav-search a.icon-home::before {
+    content: none;
+}
+.wy-side-nav-search .logo {
+    width: 96px;
+    max-width: 96px;
+    height: auto;
+    max-height: 96px;
+    margin: 0 auto;
+}
+/* Replace the breadcrumb home glyph with the site logo. */
+.wy-breadcrumbs a.icon-home::before {
+    content: "";
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    background: url("_static/logo.png") center / contain no-repeat;
+    vertical-align: middle;
+}
+/* Sidebar */
+/*.wy-nav-side {
+     background: darkorange;
+}
+
+/* Caption text: default for content */
+/* .caption-text {
+    color: #302f2f;
+} */
+
+/* Sidebar caption override: keep sidebar/header captions white */
+.wy-side-nav .caption-text,
+.wy-nav-side .caption-text,
+.wy-side-nav-search .caption-text,
+.wy-nav-top .caption-text {
+    color: white !important;
+}
+
+/* Watermark background (semi-transparent image) */
+html, body {
+    height: 100%;
+    min-height: 100vh;
+}
+
+/* Use html::before instead of body::before for better layering */
+html::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("_static/nashida.jpg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Ensure all major containers are transparent at all viewport sizes */
+body,
+.wy-grid-for-nav,
+.wy-nav-content-wrap,
+.wy-nav-content,
+.document,
+.body,
+.rst-content,
+section {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Content caption should be dark for readability */
+.rst-content .caption-text,
+.document .caption-text,
+.wy-nav-content .caption-text {
+    color: #333 !important;
+}
+
+</style>
+
+
+
+</body>
+</html>

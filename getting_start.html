@@ -1,0 +1,605 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>快速入门 &mdash; CAD 服务器使用指南 1.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/logo.png"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f115507d"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="用户手册" href="user.html" />
+    <link rel="prev" title="CAD 服务器使用指南" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            CAD 服务器使用指南
+              <img src="_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">快速入门</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">1 服务器环境介绍</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2 如何创建账户</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">3 如何登陆服务器</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id5">3.1 客户端推荐</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#windows">Windows:</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#linux-unix-mac">Linux/Unix/Mac:</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">其它:</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#mobaxterm">3.2 MobaXterm 使用说明:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vscode-remote-ssh">3.3 VSCode（Remote - SSH）:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">3.4 校外登陆</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#linux">4 Linux基础操作</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ssh">4.1 ssh 免密登陆</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">4.2 基础命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">4.3 文件传输</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#scp">使用命令行（<code class="docutils literal notranslate"><span class="pre">scp</span></code>）：</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mobaxterm-vscode">使用 MobaXterm / VSCode：</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">4.4 文件权限设置</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#gpu">5 如何使用GPU</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id11">5.1 运行库安装</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">5.2 查看显卡信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cpu">5.3 查看 CPU 状态</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id13">6 一些推荐的工具</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#man">6.1 命令手册（man）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tldr">6.2 简明手册（tldr）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tmux">6.3 终端复用器（tmux）</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user.html">用户手册</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shared_tools.html">内部资源</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">常见问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_status.html">服务器实时运行状态</a></li>
+<li class="toctree-l1"><a class="reference internal" href="news.html">更新日志</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">CAD 服务器使用指南</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">快速入门</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/getting_start.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>快速入门<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>1 服务器环境介绍<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>硬件配置：</p>
+<ul>
+<li><p>CPU: AMD EPYC 9684X (96核/192线程) x 2</p></li>
+<li><p>MEM: 1T</p></li>
+<li><p>Storage: 1.7T SSD + 32.7T HDD + 91T HDD</p></li>
+<li><p>GPU: NVIDIA RTX 5880 Ada 48G x 3</p></li>
+</ul>
+</li>
+<li><p>软件与虚拟化：</p>
+<ul>
+<li><p>操作系统：Ubuntu 22.04（容器内运行）</p></li>
+<li><p>采用轻量级容器技术，用户在各自容器内运行自己的任务，互不干扰。</p></li>
+<li><p>每个用户目录下的 <code class="docutils literal notranslate"><span class="pre">~/sdc_data</span></code> 为新加的硬盘空间，为大家设置了容器内共享，即每个用户的所有容器可以共享这一个空间。</p></li>
+</ul>
+</li>
+<li><p>共享空间：</p>
+<ul>
+<li><p><strong>/home/cad-shared/cad-tools/</strong> 目录为大家的共享空间，可以用来分享数据和资源。</p></li>
+</ul>
+</li>
+</ul>
+<p>使用说明：</p>
+<ul class="simple">
+<li><p>本平台不需要集中式的脚本提交/调度工具，用户可以在自己的容器中直接运行命令与任务，使用体验类似于个人电脑，降低了使用门槛；</p></li>
+<li><p>请妥善管理容器内的数据，若因误操作导致容器损坏且无法恢复，唯一的处理方式是<span style="color:red">销毁并重建容器</span>。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h2>2 如何创建账户<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>首先你需要向管理员申请账号，你会得到：</p>
+<ul class="simple">
+<li><p>username</p></li>
+<li><p>ip: 10.15.89.240</p></li>
+<li><p>port: <span style="color:red">每个人不同，请务必保管好！</span></p></li>
+<li><p>password</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>3 如何登陆服务器<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>具体操作请参考：<a class="reference internal" href="user.html"><span class="std std-doc">用户手册</span></a></p>
+<section id="id5">
+<h3>3.1 客户端推荐<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<section id="windows">
+<h4>Windows:<a class="headerlink" href="#windows" title="Link to this heading"></a></h4>
+<p>Windows 推荐使用 MobaXterm 免费客户端，下载安装后即可使用。MobaXterm 对个人免费且功能强大。</p>
+</section>
+<section id="linux-unix-mac">
+<h4>Linux/Unix/Mac:<a class="headerlink" href="#linux-unix-mac" title="Link to this heading"></a></h4>
+<p>Linux/Unix/Mac 系统自带 SSH 客户端。</p>
+</section>
+<section id="id6">
+<h4>其它:<a class="headerlink" href="#id6" title="Link to this heading"></a></h4>
+<p>其它可用工具包括 Termius、PuTTY、Xshell 以及 VSCode（使用 Remote - SSH 插件）。</p>
+</section>
+</section>
+<section id="mobaxterm">
+<h3>3.2 MobaXterm 使用说明:<a class="headerlink" href="#mobaxterm" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>点击 Session -&gt; SSH，填写远程主机信息：</p>
+<ul>
+<li><p>Remote host：10.15.89.240</p></li>
+<li><p>Username：<code class="docutils literal notranslate"><span class="pre">&lt;username&gt;</span></code> (<font color=red>新脚本创建的用户<code class="docutils literal notranslate"><span class="pre">&lt;username&gt;</span> <span class="pre">=</span> <span class="pre">root</span></code>！</font>)</p></li>
+<li><p>Port：<code class="docutils literal notranslate"><span class="pre">&lt;port&gt;</span></code></p></li>
+</ul>
+</li>
+</ul>
+<p>提示：如需在本地打开远程图形界面，勾选 X11 forwarding（Enable X11 forwarding）。</p>
+<p>示例图片（MobaXterm 连接设置）：
+<img src="_static/mobaxterm.png" alt="MobaXterm 连接示例" style="display:block;margin:8px auto;max-width:80%" /></p>
+</section>
+<section id="vscode-remote-ssh">
+<h3>3.3 VSCode（Remote - SSH）:<a class="headerlink" href="#vscode-remote-ssh" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>安装 <code class="docutils literal notranslate"><span class="pre">Remote</span> <span class="pre">-</span> <span class="pre">SSH</span></code> 插件</p></li>
+<li><p>配置 SSH 主机：点击 “Open a Remote Window” -&gt; Connect to Hosts -&gt; Configure SSH Hosts，编辑 <code class="docutils literal notranslate"><span class="pre">~/.ssh/config</span></code> 并添加：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Host</span> <span class="n">CAD</span><span class="o">-</span><span class="n">Server</span>
+		<span class="n">HostName</span> <span class="mf">10.15.89.240</span>
+		<span class="n">User</span> <span class="o">&lt;</span><span class="n">username</span><span class="o">&gt;</span>
+		<span class="n">Port</span> <span class="o">&lt;</span><span class="n">port</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>配置完成后：点击 “Open a Remote Window” -&gt; Connect to Hosts -&gt; 选择 <code class="docutils literal notranslate"><span class="pre">CAD-Server</span></code> 进行连接。</p></li>
+</ul>
+<p>示例图片（vscode 连接设置）：
+<img src="_static/vscode.png" alt="vscode 连接示例" style="display:block;margin:8px auto;max-width:95%" /></p>
+<p><font color=red>注：请不要把Host设置成HostName的ip地址！</font></p>
+<p><font color=red>注：新脚本创建的用户<code class="docutils literal notranslate"><span class="pre">&lt;username&gt;</span> <span class="pre">=</span> <span class="pre">root</span></code>！</font></p>
+</section>
+<section id="id7">
+<h3>3.4 校外登陆<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>通过上海科技大学VPN接入校园网，具体教程请参考：<a class="reference external" href="https://it.shanghaitech.edu.cn/2021/0424/c8423a63191/page.htm">上海科技大学 VPN 教程</a>。</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="linux">
+<h2>4 Linux基础操作<a class="headerlink" href="#linux" title="Link to this heading"></a></h2>
+<section id="ssh">
+<h3>4.1 ssh 免密登陆<a class="headerlink" href="#ssh" title="Link to this heading"></a></h3>
+<p>通过配置 SSH 公钥认证，可以避免每次登录时重复输入密码，使用起来更加方便。</p>
+<ol class="arabic simple">
+<li><p>在本地生成 SSH 密钥对：</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span><span class="o">-</span><span class="n">keygen</span>
+</pre></div>
+</div>
+<p>默认回车即可，若希望更安全，也可以设置一个密码短语。</p>
+<ol class="arabic simple" start="2">
+<li><p>将公钥复制到服务器：</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span><span class="o">-</span><span class="n">copy</span><span class="o">-</span><span class="nb">id</span> <span class="o">-</span><span class="n">i</span> <span class="o">~/.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_xxx</span><span class="o">.</span><span class="n">pub</span> <span class="o">&lt;</span><span class="n">username</span><span class="o">&gt;@</span><span class="mf">10.15.89.240</span> <span class="o">-</span><span class="n">p</span> <span class="o">&lt;</span><span class="n">port</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>如果 <code class="docutils literal notranslate"><span class="pre">ssh-copy-id</span></code> 不可用，可以手动复制。服务器端若还没有 <code class="docutils literal notranslate"><span class="pre">.ssh</span></code> 目录或 <code class="docutils literal notranslate"><span class="pre">authorized_keys</span></code> 文件，需先创建：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="o">-</span><span class="n">p</span> <span class="o">&lt;</span><span class="n">port</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">username</span><span class="o">&gt;@</span><span class="mf">10.15.89.240</span> <span class="s2">&quot;mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; touch ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys&quot;</span>
+</pre></div>
+</div>
+<p>然后把本地公钥追加进去：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">~/.</span><span class="n">ssh</span><span class="o">/</span><span class="n">id_ed25519</span><span class="o">.</span><span class="n">pub</span> <span class="o">|</span> <span class="n">ssh</span> <span class="o">-</span><span class="n">p</span> <span class="o">&lt;</span><span class="n">port</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">username</span><span class="o">&gt;@</span><span class="mf">10.15.89.240</span> <span class="s2">&quot;cat &gt;&gt; ~/.ssh/authorized_keys&quot;</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>测试免密登录：</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="o">-</span><span class="n">p</span> <span class="o">&lt;</span><span class="n">port</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">username</span><span class="o">&gt;@</span><span class="mf">10.15.89.240</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="4">
+<li><p>如需保证权限正确，建议执行：</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">chmod</span> <span class="mi">700</span> <span class="o">~/.</span><span class="n">ssh</span>
+<span class="n">chmod</span> <span class="mi">600</span> <span class="o">~/.</span><span class="n">ssh</span><span class="o">/</span><span class="n">authorized_keys</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3>4.2 基础命令<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>以下是日常使用中最常见的 Linux 基础命令：</p>
+<ul class="simple">
+<li><p>查看当前目录：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pwd</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pwd</span></code> 会显示当前所在的绝对路径。</p>
+<ul class="simple">
+<li><p>查看文件和目录：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ls</span>
+<span class="n">ls</span> <span class="o">-</span><span class="n">a</span>
+<span class="n">ll</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ls</span></code> 用于查看当前目录内容；<code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-a</span></code> 会显示隐藏文件；<code class="docutils literal notranslate"><span class="pre">ll</span></code> 常被用作 <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-al</span></code> 的简写，能看到更完整的文件信息。</p>
+<ul class="simple">
+<li><p>进入/切换目录：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="nb">dir</span>
+<span class="n">cd</span> <span class="o">..</span>
+<span class="n">cd</span> <span class="o">~</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">..</span></code> 返回上一级目录，<code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~</span></code> 进入当前用户的home目录。</p>
+<ul class="simple">
+<li><p>创建目录和文件：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="o">-</span><span class="n">p</span> <span class="n">mydir</span>
+<span class="n">touch</span> <span class="n">file</span><span class="o">.</span><span class="n">txt</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">-p</span></code> 会自动创建不存在的父目录；<code class="docutils literal notranslate"><span class="pre">touch</span></code> 可以创建一个空文件，如果文件已存在，则会更新它的修改时间。</p>
+<ul class="simple">
+<li><p>复制、移动和删除文件：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">source</span><span class="o">.</span><span class="n">txt</span> <span class="n">target</span><span class="o">.</span><span class="n">txt</span>
+<span class="n">cp</span> <span class="o">-</span><span class="n">r</span> <span class="n">dir1</span> <span class="n">dir2</span>
+<span class="n">mv</span> <span class="n">oldname</span> <span class="n">newname</span>
+<span class="n">rm</span> <span class="n">file</span><span class="o">.</span><span class="n">txt</span>
+<span class="n">rm</span> <span class="o">-</span><span class="n">r</span> <span class="nb">dir</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">cp</span></code> 用于复制文件，<code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">-r</span></code> 用于复制目录；<code class="docutils literal notranslate"><span class="pre">mv</span></code> 可以重命名文件或移动文件；<code class="docutils literal notranslate"><span class="pre">rm</span></code> 用于删除文件，<code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-r</span></code> 用于删除目录及其内容，使用时要格外谨慎。</p>
+<ul class="simple">
+<li><p>查看文件内容：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="n">file</span><span class="o">.</span><span class="n">txt</span>
+<span class="n">less</span> <span class="n">file</span><span class="o">.</span><span class="n">txt</span>
+<span class="n">head</span> <span class="o">-</span><span class="n">n</span> <span class="mi">20</span> <span class="n">file</span><span class="o">.</span><span class="n">txt</span>
+<span class="n">tail</span> <span class="o">-</span><span class="n">n</span> <span class="mi">20</span> <span class="n">file</span><span class="o">.</span><span class="n">txt</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">cat</span></code> 适合查看较短内容；<code class="docutils literal notranslate"><span class="pre">less</span></code> 适合分页查看较长文件；<code class="docutils literal notranslate"><span class="pre">head</span></code> 和 <code class="docutils literal notranslate"><span class="pre">tail</span></code> 分别查看文件开头和结尾的内容。</p>
+<ul class="simple">
+<li><p>查找文件或内容：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">find</span> <span class="o">.</span> <span class="o">-</span><span class="n">name</span> <span class="s2">&quot;*.log&quot;</span>
+<span class="n">grep</span> <span class="o">-</span><span class="n">R</span> <span class="s2">&quot;keyword&quot;</span> <span class="o">.</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">find</span></code> 用于查找文件，<code class="docutils literal notranslate"><span class="pre">grep</span></code> 用于在文件内容中搜索关键词。</p>
+<ul class="simple">
+<li><p>查看磁盘空间：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">du</span> <span class="o">-</span><span class="n">sh</span> <span class="o">&lt;</span><span class="n">path</span><span class="o">&gt;</span>
+<span class="n">df</span> <span class="o">-</span><span class="n">h</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-sh</span></code> 可以查看指定目录占用的磁盘空间；<code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">-h</span></code> 可以查看磁盘整体使用情况。</p>
+<ul class="simple">
+<li><p>常用终端快捷键：</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Tab</span></code>：自动补全命令或路径</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">C</span></code>：停止当前正在运行的程序</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">L</span></code>：清屏</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">history</span></code>：查看历史命令</p></li>
+</ul>
+<p>遇到不熟悉的命令时，建议优先使用第 6.1 章的 man 或第 6.2 章的 tldr 查看帮助说明。</p>
+</section>
+<section id="id9">
+<h3>4.3 文件传输<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<section id="scp">
+<h4>使用命令行（<code class="docutils literal notranslate"><span class="pre">scp</span></code>）：<a class="headerlink" href="#scp" title="Link to this heading"></a></h4>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">scp</span> <span class="o">&lt;</span><span class="n">from</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">to</span><span class="o">&gt;</span> <span class="o">-</span><span class="n">P</span><span class="o">&lt;</span><span class="n">port_num</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>下载（从远程到本地）：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">scp</span> <span class="o">&lt;</span><span class="n">username</span><span class="o">&gt;@</span><span class="mf">10.15.89.240</span><span class="p">:</span><span class="o">&lt;</span><span class="n">remote_path</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">local_path</span><span class="o">&gt;</span> <span class="o">-</span><span class="n">P</span><span class="o">&lt;</span><span class="n">port_num</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>上传（从本地到远程）：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">scp</span> <span class="o">&lt;</span><span class="n">local_path</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">username</span><span class="o">&gt;@</span><span class="mf">10.15.89.240</span><span class="p">:</span><span class="o">&lt;</span><span class="n">remote_path</span><span class="o">&gt;</span> <span class="o">-</span><span class="n">P</span><span class="o">&lt;</span><span class="n">port_num</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="mobaxterm-vscode">
+<h4>使用 MobaXterm / VSCode：<a class="headerlink" href="#mobaxterm-vscode" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>在 MobaXterm 或 VSCode 的远程文件视图中直接拖放文件即可完成上传/下载。</p></li>
+</ul>
+</section>
+</section>
+<section id="id10">
+<h3>4.4 文件权限设置<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>共享目录：/home/cad-shared</p>
+<p>权限管理：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">chmod</span> <span class="p">[</span><span class="n">u</span><span class="o">|</span><span class="n">g</span><span class="o">|</span><span class="n">o</span><span class="o">|</span><span class="n">a</span><span class="p">][</span><span class="o">+|-</span><span class="p">][</span><span class="n">r</span><span class="o">|</span><span class="n">w</span><span class="o">|</span><span class="n">x</span><span class="p">]</span> <span class="o">&lt;</span><span class="n">path</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>示例：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">chmod</span> <span class="n">o</span><span class="o">+</span><span class="n">w</span> <span class="n">a</span><span class="o">.</span><span class="n">txt</span>    <span class="c1"># 允许其他用户修改文件</span>
+<span class="n">chmod</span> <span class="n">u</span><span class="o">+</span><span class="n">x</span> <span class="n">run</span><span class="o">.</span><span class="n">sh</span>   <span class="c1"># 赋予自己执行脚本的权限</span>
+</pre></div>
+</div>
+<p>常见权限示例：</p>
+<ul class="simple">
+<li><p>目录：rwxrwxr-x</p></li>
+<li><p>文件：rw-rw-r-- 或 rw-rw-rw-</p></li>
+<li><p>可执行文件：rwxrwxr-x</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="gpu">
+<h2>5 如何使用GPU<a class="headerlink" href="#gpu" title="Link to this heading"></a></h2>
+<section id="id11">
+<h3>5.1 运行库安装<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>安装 nvidia-utils：</p>
+<ul class="simple">
+<li><p>运行库位置：/home/cad-shared/GPU</p></li>
+<li><p>需要安装的版本：570.172.08</p></li>
+</ul>
+<p>安装命令：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="n">apt</span> <span class="n">install</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">cad</span><span class="o">-</span><span class="n">shared</span><span class="o">/</span><span class="n">GPU</span><span class="o">/</span><span class="n">nvidia</span><span class="o">-</span><span class="n">utils</span><span class="o">-</span><span class="mi">570</span><span class="o">-</span><span class="n">server_570</span><span class="mf">.172.08</span><span class="o">-</span><span class="mi">0</span><span class="n">ubuntu0</span><span class="mf">.22.04.1</span><span class="n">_amd64</span><span class="o">.</span><span class="n">deb</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">cad</span><span class="o">-</span><span class="n">shared</span><span class="o">/</span><span class="n">GPU</span><span class="o">/</span><span class="n">libnvidia</span><span class="o">-</span><span class="n">compute</span><span class="o">-</span><span class="mi">570</span><span class="o">-</span><span class="n">server_570</span><span class="mf">.172.08</span><span class="o">-</span><span class="mi">0</span><span class="n">ubuntu0</span><span class="mf">.22.04.1</span><span class="n">_amd64</span><span class="o">.</span><span class="n">deb</span>
+</pre></div>
+</div>
+<p><span style="color:red">推荐锁定 nvidia-utils 版本以防止意外更新：</span></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="n">apt</span><span class="o">-</span><span class="n">mark</span> <span class="n">hold</span> <span class="n">nvidia</span><span class="o">-</span><span class="n">utils</span><span class="o">-</span><span class="mi">570</span><span class="o">-</span><span class="n">server</span>
+</pre></div>
+</div>
+</section>
+<section id="id12">
+<h3>5.2 查看显卡信息<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> 查看 GPU 状态：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">nvidia</span><span class="o">-</span><span class="n">smi</span>
+</pre></div>
+</div>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">nvitop</span></code> 查看 GPU 实时状态（推荐）：</p>
+<ul class="simple">
+<li><p>安装方法：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="n">nvitop</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>运行命令：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">nvitop</span>
+</pre></div>
+</div>
+</section>
+<section id="cpu">
+<h3>5.3 查看 CPU 状态<a class="headerlink" href="#cpu" title="Link to this heading"></a></h3>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">top</span></code> 查看 CPU 实时状态：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">top</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id13">
+<h2>6 一些推荐的工具<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<section id="man">
+<h3>6.1 命令手册（man）<a class="headerlink" href="#man" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>功能：查看命令的详细说明文档</p></li>
+<li><p>通常随软件包自动安装</p></li>
+<li><p>使用方法：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">man</span> <span class="o">&lt;</span><span class="n">command</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="tldr">
+<h3>6.2 简明手册（tldr）<a class="headerlink" href="#tldr" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>功能：提供比 <code class="docutils literal notranslate"><span class="pre">man</span></code> 更简洁友好的命令说明</p></li>
+<li><p>安装方法：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="n">apt</span> <span class="n">install</span> <span class="n">tldr</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>更新数据库：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">tldr</span> <span class="o">--</span><span class="n">update</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>使用方法：</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">tldr</span> <span class="o">&lt;</span><span class="n">command</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="tmux">
+<h3>6.3 终端复用器（tmux）<a class="headerlink" href="#tmux" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">tmux</span></code> 是常用的终端复用工具，推荐使用的原因：</p>
+<ul class="simple">
+<li><p>在一个 SSH 会话中可创建多个独立会话与窗格，便于同时运行和管理多个任务；</p></li>
+<li><p>支持 detach/attach，可在断开连接后恢复会话，适合运行长期任务；</p></li>
+<li><p>支持会话共享，方便团队协作与远程演示；</p></li>
+</ul>
+<p>具体教程请参考：<a class="reference external" href="https://www.ruanyifeng.com/blog/2019/10/tmux.html">Tmux 使用教程</a>。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="index.html" class="btn btn-neutral float-left" title="CAD 服务器使用指南" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="user.html" class="btn btn-neutral float-right" title="用户手册" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, CAD Team.</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>  
+
+<style>
+/* Sidebar header (and topbar for mobile) */
+.wy-side-nav-search, .wy-nav-top {
+     background: rgb(128, 33, 7);
+}
+.wy-side-nav-search a.icon-home::before {
+    content: none;
+}
+.wy-side-nav-search .logo {
+    width: 96px;
+    max-width: 96px;
+    height: auto;
+    max-height: 96px;
+    margin: 0 auto;
+}
+/* Replace the breadcrumb home glyph with the site logo. */
+.wy-breadcrumbs a.icon-home::before {
+    content: "";
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    background: url("_static/logo.png") center / contain no-repeat;
+    vertical-align: middle;
+}
+/* Sidebar */
+/*.wy-nav-side {
+     background: darkorange;
+}
+
+/* Caption text: default for content */
+/* .caption-text {
+    color: #302f2f;
+} */
+
+/* Sidebar caption override: keep sidebar/header captions white */
+.wy-side-nav .caption-text,
+.wy-nav-side .caption-text,
+.wy-side-nav-search .caption-text,
+.wy-nav-top .caption-text {
+    color: white !important;
+}
+
+/* Watermark background (semi-transparent image) */
+html, body {
+    height: 100%;
+    min-height: 100vh;
+}
+
+/* Use html::before instead of body::before for better layering */
+html::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("_static/nashida.jpg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Ensure all major containers are transparent at all viewport sizes */
+body,
+.wy-grid-for-nav,
+.wy-nav-content-wrap,
+.wy-nav-content,
+.document,
+.body,
+.rst-content,
+section {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Content caption should be dark for readability */
+.rst-content .caption-text,
+.document .caption-text,
+.wy-nav-content .caption-text {
+    color: #333 !important;
+}
+
+</style>
+
+
+
+</body>
+</html>

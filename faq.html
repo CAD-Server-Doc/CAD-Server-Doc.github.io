@@ -1,0 +1,403 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>常见问题 &mdash; CAD 服务器使用指南 1.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/logo.png"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f115507d"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=beaddf03"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="搜索" href="search.html" />
+    <link rel="next" title="服务器实时运行状态" href="device_status.html" />
+    <link rel="prev" title="现有资源" href="shared_tools.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            CAD 服务器使用指南
+              <img src="_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting_start.html">快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="user.html">用户手册</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shared_tools.html">内部资源</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">常见问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="device_status.html">服务器实时运行状态</a></li>
+<li class="toctree-l1"><a class="reference internal" href="news.html">更新日志</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">CAD 服务器使用指南</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">常见问题</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/faq.md.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>常见问题<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<div class="faq-page">
+  <details class="faq-item">
+    <summary class="faq-question"><span>使用 EDA 工具时，需要安装哪些依赖库？</span></summary>
+    <div class="faq-answer">
+      <p>部分 EDA 工具需要额外的图形与字体依赖。可在 Ubuntu 中执行：</p>
+      <pre class="faq-code"><code>sudo apt install libxrender1 libx11-xcb1 libgl1 libfreetype6 libxi6 libxft2 libxss1</code></pre>
+    </div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-question"><span>如何配置 Calibre？</span></summary>
+    <div class="faq-answer">
+      <p>将共享目录中的 <code>/home/cad-shared/cad-tools/.cdsinit</code> 复制到您的工作文件夹，然后重新启动相关 EDA 工具。</p>
+    </div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-question"><span>配置 EDA 工具后，Python 3 无法正常使用怎么办？</span></summary>
+    <div class="faq-answer">
+      <p>EDA 环境可能修改了命令搜索路径。将以下内容追加到 <code>~/.bashrc</code>：</p>
+      <pre class="faq-code"><code>export PATH=/usr/bin:$PATH
+alias python3='/usr/bin/python3'</code></pre>
+      <p>保存后重新打开终端，或执行 <code>source ~/.bashrc</code> 使配置立即生效。</p>
+    </div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-question"><span>Windows 连接 SSH 时提示 “port xxx: Connection refused” 怎么办？</span></summary>
+    <div class="faq-answer">
+      <p>该提示通常表示目标地址可以访问，但指定端口没有接受 SSH 连接。请依次检查：</p>
+      <ol class="faq-steps">
+        <li>确认服务器地址与分配给您的 SSH 端口填写正确，端口不是默认值时需使用 <code>-p</code> 参数。</li>
+        <li>确认已连接到要求的校园网或 VPN。</li>
+        <li>检查 <code>.ssh/config</code> 中的Host是否写成了HostName的IP地址，这样会导致冲突，请给Host起一个另外的名字。</li>
+        <li>若信息均无误仍被拒绝，请联系管理员确认 SSH 服务及端口映射状态。</li>
+    </div>
+  </details>
+  <details class="faq-item">
+    <summary class="faq-question"><span>IP 地址消失后无法连接服务器怎么办？</span></summary>
+    <div class="faq-answer">
+      <p>如果遇到下图所示的 IP 地址消失问题，并因此无法连接服务器，请联系管理员清理 IP。</p>
+      <img class="faq-image" src="_static/faq_ip.png" alt="IP 地址消失问题示意图">
+    </div>
+  </details>
+  <div class="faq-note">没有找到答案，请联系管理员。</div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="shared_tools.html" class="btn btn-neutral float-left" title="现有资源" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="device_status.html" class="btn btn-neutral float-right" title="服务器实时运行状态" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2026, CAD Team.</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>  
+
+<style>
+/* Sidebar header (and topbar for mobile) */
+.wy-side-nav-search, .wy-nav-top {
+     background: rgb(128, 33, 7);
+}
+.wy-side-nav-search a.icon-home::before {
+    content: none;
+}
+.wy-side-nav-search .logo {
+    width: 96px;
+    max-width: 96px;
+    height: auto;
+    max-height: 96px;
+    margin: 0 auto;
+}
+/* Replace the breadcrumb home glyph with the site logo. */
+.wy-breadcrumbs a.icon-home::before {
+    content: "";
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    background: url("_static/logo.png") center / contain no-repeat;
+    vertical-align: middle;
+}
+/* Sidebar */
+/*.wy-nav-side {
+     background: darkorange;
+}
+
+/* Caption text: default for content */
+/* .caption-text {
+    color: #302f2f;
+} */
+
+/* Sidebar caption override: keep sidebar/header captions white */
+.wy-side-nav .caption-text,
+.wy-nav-side .caption-text,
+.wy-side-nav-search .caption-text,
+.wy-nav-top .caption-text {
+    color: white !important;
+}
+
+/* Watermark background (semi-transparent image) */
+html, body {
+    height: 100%;
+    min-height: 100vh;
+}
+
+/* Use html::before instead of body::before for better layering */
+html::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url("_static/nashida.jpg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Ensure all major containers are transparent at all viewport sizes */
+body,
+.wy-grid-for-nav,
+.wy-nav-content-wrap,
+.wy-nav-content,
+.document,
+.body,
+.rst-content,
+section {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Content caption should be dark for readability */
+.rst-content .caption-text,
+.document .caption-text,
+.wy-nav-content .caption-text {
+    color: #333 !important;
+}
+
+</style>
+
+<style>
+.faq-page {
+  --faq-text: #3f4652;
+  --faq-muted: #626b78;
+  --faq-accent: #b6613d;
+  --faq-border: #dfcfc6;
+  display: grid;
+  gap: .8rem;
+  padding: .4rem 0 2rem;
+}
+
+.faq-item {
+  overflow: hidden;
+  border: 1px solid var(--faq-border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .58);
+}
+
+.faq-question {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0;
+  padding: 1rem 3.2rem 1rem 1.2rem;
+  color: var(--faq-text);
+  background: rgba(255, 248, 244, .72);
+  cursor: pointer;
+  list-style: none;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.55;
+  user-select: none;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::before {
+  content: "Q";
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 5px;
+  color: #fff;
+  background: var(--faq-accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.faq-question::after {
+  content: "+";
+  position: absolute;
+  right: 1.15rem;
+  color: #8b5c48;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.faq-item[open] .faq-question::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding: 1rem 1.25rem 1.15rem 3.4rem;
+  border-top: 1px solid var(--faq-border);
+  color: var(--faq-muted);
+  background: rgba(255, 255, 255, .48);
+  line-height: 1.8;
+}
+
+.faq-answer p {
+  margin: 0 0 .65rem;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-answer code:not(pre code) {
+  padding: .12rem .35rem;
+  border: 1px solid #e5d6ce;
+  border-radius: 4px;
+  color: #84472f;
+  background: rgba(255, 255, 255, .72);
+}
+
+.faq-code {
+  margin: .7rem 0 .1rem;
+  padding: .8rem .95rem;
+  border: 1px solid #ded5d0;
+  border-radius: 6px;
+  color: #3f4856;
+  background: rgba(255, 255, 255, .72);
+  overflow-x: auto;
+  font-size: .86rem;
+  line-height: 1.65;
+}
+
+.faq-code code {
+  display: inline;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+  background: transparent !important;
+}
+
+.faq-steps {
+  margin: .25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.faq-steps li {
+  margin: .3rem 0;
+  padding-left: .2rem;
+}
+
+.faq-image {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+  margin: .75rem 0 .15rem;
+  border: 1px solid #ded5d0;
+  border-radius: 6px;
+}
+
+.faq-note {
+  margin-top: .25rem;
+  padding: .85rem 1rem;
+  border-left: 3px solid #c98160;
+  color: var(--faq-muted);
+  background: rgba(255, 249, 246, .58);
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .faq-question {
+    padding: .9rem 2.8rem .9rem .9rem;
+  }
+
+  .faq-question::after {
+    right: .9rem;
+  }
+
+  .faq-answer {
+    padding: .9rem;
+  }
+}
+</style>
+
+
+
+</body>
+</html>

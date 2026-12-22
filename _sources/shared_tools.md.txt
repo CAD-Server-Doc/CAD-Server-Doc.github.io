@@ -1,0 +1,129 @@
+# 现有资源
+
+目前我们将共享工具放在了服务器的 **/home/cad-shared/cad-tools/** 目录下。
+目前我们提供了一些基础的EDA工具、服务器内部的VPN。
+
+如果需要其他的工具，请联系管理员。
+
+
+## EDA 工具
+
+如果您想使用这些工具，您应该将 **/home/cad-shared/cad-tools/.bashrc_cad (.bashrc_cad_oracle)** 添加到您的工作区配置中。
+
+<span style="color:red">如果创建的是Oracle容器，建议使用```.bashrc_cad_oracle```</span>
+
+如何创建Oracle容器具体请参考：[命令：举个栗子](user.md)
+
+### 使用方法
+#### 方法 1：如果您想自己编辑 ```bash``` 文件
+您可以执行：
+```
+cp /home/cad-shared/cad-tools/.bashrc_cad ~/.bashrc_cad
+```
+然后：
+```
+source ~/.bashrc_cad
+```
+
+#### 方法 2 (推荐)：快速使用
+您可以直接在 ```~/.bashrc``` 中添加以下行：
+```
+source /home/cad-shared/cad-tools/.bashrc_cad
+```
+
+然后：
+```
+source ~/.bashrc
+```
+
+<span style="color:red">**请勿在共享空间中修改 ```.bashrc_cad```！！！**</span>
+
+
+### 已测试的工具
+
+- virtuoso
+- spectre
+- hspice
+- waveview
+- calibre
+
+在Oracle系统中额外可使用：
+
+- primetime
+
+### 提示
+
+<span style="color:red">需要先安装 **ksh** 和 **csh**！</span>
+
+```bash
+# ubuntu
+sudo apt install ksh csh
+
+# Oracle
+sudo yum install ksh csh
+```
+
+### 问题
+
+常见问题请参考 [FAQ](faq.md)。
+
+---
+
+## PDK
+
+目前，我们在 ```/home/cad-shared/pdk``` 中安装了以下 PDK：
+
+- TSMC 65nm:
+  - 选择工艺 : RF
+  - 选择电压 : 1.2V / 2.5V / 2.5V under-drive 1.8V / 2.5V over-drive 3.3V
+  - 选择 MiM 电容  :  MIM_1.0fF
+  - 选择金属选项 : 1p9m_6X1Z1U_ALRDL *ind_1z1u  *Star_RC  *Cal_RC  *QRC
+
+TSMC 65nm 的 cdslib 位于 ```/home/cad-shared/pdk/tsmc65/cds.lib```
+
+### PDK 安装
+
+PDK 支持不同的电压和金属层。如果您需要自定义 PDK，您可以使用 PDK 安装压缩包将其安装在您自己的工作区中。
+
+---
+
+## VPN
+我们为大家提供了可在服务器内使用的VPN，
+进入到如下路径：
+```
+cd /home/cad-shared/Proxy
+```
+执行如下命令，其中`<clash_url>`是你个人订阅的VPN的clash订阅链接：
+```
+./install_proxy.sh
+update_proxy_subscription <clash_url>
+```
+<span style="color:red">重启terminal</span>，再执行下述命令，打开tui界面：
+```
+mihomo-tui
+```
+
+打开tui后，按“3”进入如下界面：
+<img src="_static/vpn.png" alt="vpn链接示意图" style="display:block;margin:8px auto;max-width:80%" />
+
+通过上下左右和回车来选择节点，可以按“t”进行测速。
+
+按q退出tui界面，使用下述命令来启用/关闭VPN
+```
+set_proxy # 开启
+unset_proxy # 关闭
+```
+
+---
+
+## 共享工具
+欢迎大家开发一些实用小工具，分享到共享空间`/home/cad-shared/cad-tools`。
+
+### 1. alltop小工具
+我们在服务器中提供了一个监控小工具，把 `export PATH="/home/cad-shared/cad-tools:$PATH"` 写入 `.bashrc`中，可以用`alltop`显示目前服务器中所有用户的CPU使用状况。
+
+### 2. api监控插件
+为了更方便的监控订阅的api用量，`/home/cad-shared/cad-tools/vscode-api-usage-monitor`中提供了一个vscode小插件，可以阅读`READEME`自行安装。请自行更换订阅地址，默认地址为老地址。
+
+### 3. vscode文件拖动插件
+vscode文件复制/拖动小插件，具体阅读`/home/cad-shared/cad-tools/vscode-shared-folder-gui/README`安装。
